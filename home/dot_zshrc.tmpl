@@ -40,6 +40,11 @@ elif [ -f "$HOME/.fzf.zsh" ]; then
   source "$HOME/.fzf.zsh"
 fi
 
+# zoxide smart directory jumping (z / zi)
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init zsh)"
+fi
+
 # kubectl completion
 if command -v kubectl >/dev/null 2>&1; then
   source <(kubectl completion zsh)
