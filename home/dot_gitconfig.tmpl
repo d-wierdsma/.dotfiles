@@ -1,10 +1,10 @@
 [user]
-	email = dan.wierdsma@gmail.com
-	name = Daniel Wierdsma
+	name = {{ .name }}
+	email = {{ .email }}
 [core]
 	editor = vim
 	whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
-	excludesfile = ~/.gitignore
+	excludesfile = ~/.gitignore_global
 [rerere]
 	enabled = 1
 	autoupdate = 1
@@ -196,7 +196,7 @@
 	#############
 	assume = update-index --assume-unchanged
 	unassume = update-index --no-assume-unchanged
-	assumed = !git ls -v | grep ^h | cut -c 3-
+	assumed = !git ls-v | grep ^h | cut -c 3-
 	unassumeall = !git assumed | xargs git unassume
 	assumeall = !git status -s | awk {'print $2'} | xargs git assume
 	#############
@@ -222,3 +222,5 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+[include]
+	path = ~/.gitconfig.local

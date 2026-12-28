@@ -1,0 +1,67 @@
+# Homebrew (Apple Silicon and Intel macOS)
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -x /usr/local/bin/brew ]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+# Oh My Zsh
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="agnoster"
+plugins=(git)
+
+if [ -f "$ZSH/oh-my-zsh.sh" ]; then
+  source "$ZSH/oh-my-zsh.sh"
+fi
+
+# Shell history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt SHARE_HISTORY
+
+# Editor and vi keybindings (ported from .bashrc)
+export EDITOR="vim"
+export VISUAL="vim"
+bindkey -v
+
+# Aliases
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias k='kubectl'
+
+# fzf shell integration (loaded after bindkey -v so Ctrl-R/Ctrl-T work in vi mode)
+if command -v fzf >/dev/null 2>&1; then
+  source <(fzf --zsh)
+elif [ -f "$HOME/.fzf.zsh" ]; then
+  source "$HOME/.fzf.zsh"
+fi
+
+# kubectl completion
+if command -v kubectl >/dev/null 2>&1; then
+  source <(kubectl completion zsh)
+  compdef k=kubectl
+fi
+
+# Google Cloud CLI (via Homebrew gcloud-cli cask)
+if command -v brew >/dev/null 2>&1; then
+  _gcloud_dir="$(brew --prefix)/share/google-cloud-sdk"
+  [ -f "$_gcloud_dir/path.zsh.inc" ] && source "$_gcloud_dir/path.zsh.inc"
+  [ -f "$_gcloud_dir/completion.zsh.inc" ] && source "$_gcloud_dir/completion.zsh.inc"
+  unset _gcloud_dir
+fi
+
+{{- if .isWork }}
+
+# Work profile configuration (non-sensitive, tracked by chezmoi)
+{{- else }}
+
+# Personal profile configuration (non-sensitive, tracked by chezmoi)
+{{- end }}
+
+# Machine-local overrides (untracked by git/chezmoi).
+# Put secrets, GOOGLE_APPLICATION_CREDENTIALS, or company-specific env vars here.
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

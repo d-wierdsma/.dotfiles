@@ -1,0 +1,12 @@
+{{- $isWork := promptBoolOnce . "isWork" "Is this a work machine" false -}}
+{{- $name := promptStringOnce . "name" "Git user name" "Daniel Wierdsma" -}}
+{{- $defaultEmail := "dan.wierdsma@gmail.com" -}}
+{{- if $isWork -}}
+{{-   $defaultEmail = "" -}}
+{{- end -}}
+{{- $email := promptStringOnce . "email" "Git user email" $defaultEmail -}}
+
+[data]
+    isWork = {{ $isWork }}
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}

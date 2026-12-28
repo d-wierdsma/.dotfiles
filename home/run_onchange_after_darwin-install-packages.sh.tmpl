@@ -1,0 +1,22 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Re-run whenever dot_Brewfile.tmpl or the machine profile changes:
+# Brewfile template sha256: {{ include "dot_Brewfile.tmpl" | sha256sum }}
+# Profile isWork: {{ .isWork }}
+
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -x /usr/local/bin/brew ]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+if ! command -v brew >/dev/null 2>&1; then
+  echo "Homebrew not found. Install it from https://brew.sh and re-run 'chezmoi apply'."
+  exit 0
+fi
+
+echo "Installing Homebrew packages from ~/.Brewfile..."
+brew bundle --file="$HOME/.Brewfile"
+{{ end -}}
