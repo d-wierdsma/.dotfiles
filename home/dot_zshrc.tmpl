@@ -5,9 +5,9 @@ elif [ -x /usr/local/bin/brew ]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# Oh My Zsh
+# Oh My Zsh (theme handled by Spaceship below)
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="agnoster"
+ZSH_THEME=""
 plugins=(git)
 
 if [ -f "$ZSH/oh-my-zsh.sh" ]; then
@@ -48,6 +48,11 @@ fi
 # direnv per-directory environment variables (.envrc)
 if command -v direnv >/dev/null 2>&1; then
   eval "$(direnv hook zsh)"
+fi
+
+# Spaceship prompt (loaded after direnv so AWS_PROFILE/TF_WORKSPACE update immediately)
+if command -v brew >/dev/null 2>&1 && [ -f "$(brew --prefix)/opt/spaceship/spaceship.zsh" ]; then
+  source "$(brew --prefix)/opt/spaceship/spaceship.zsh"
 fi
 
 # kubectl completion
