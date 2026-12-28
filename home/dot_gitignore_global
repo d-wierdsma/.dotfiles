@@ -41,3 +41,8 @@ Thumbs.db
 *.tfstate
 node_modules/
 build/
+
+# direnv #
+##########
+.envrc
+.direnv/
