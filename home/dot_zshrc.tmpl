@@ -32,6 +32,7 @@ alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
 alias k='kubectl'
+alias tf='terraform'
 
 # fzf shell integration (loaded after bindkey -v so Ctrl-R/Ctrl-T work in vi mode)
 if command -v fzf >/dev/null 2>&1; then
@@ -79,4 +80,6 @@ fi
 
 # Machine-local overrides (untracked by git/chezmoi).
 # Put secrets, GOOGLE_APPLICATION_CREDENTIALS, or company-specific env vars here.
-[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+if [ -f "$HOME/.zshrc.local" ]; then
+  source "$HOME/.zshrc.local"
+fi
